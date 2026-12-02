@@ -21,7 +21,7 @@ await page.route('**/api/generate',async route=>{
 try{
  await page.goto('http://127.0.0.1:8080');await page.locator('#engine-label').filter({hasText:'AI ingesteld'}).waitFor();
  await page.locator('#source').fill(source);await page.locator('#learning-goal').fill('Verbanden begrijpen voor mijn biologietoets');await page.locator('#session-number').fill('15');
- for(const [mode,pattern] of [['incomplete',/incomplete/i],['refusal',/refused/i],['bad-evidence',/bronverwijzingen/i],['rate-limit',/Too many requests/i]]){
+ for(const [mode,pattern] of [['incomplete',/onvolledig/i],['refusal',/niet uitvoeren/i],['bad-evidence',/bronverwijzingen/i],['rate-limit',/Too many requests/i]]){
   responseMode=mode;await page.locator('#generate').click();await page.locator('#create-error:not(.hidden)').waitFor();assert.match(await page.locator('#create-error').innerText(),pattern);assert.equal(await page.locator('.library-row').count(),0);
  }
  responseMode='success';await page.locator('#generate').click();await page.locator('.program-welcome').waitFor();

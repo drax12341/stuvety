@@ -1,0 +1,76 @@
+/* Light, slow motion around a quiet reading surface. */
+.knowledge-field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.shell{position:relative;z-index:1;background:transparent}
+.topbar{background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(16px)}
+.breadcrumb{min-width:0;flex:1}
+.breadcrumb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{flex-shrink:0}
+.language{max-width:110px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px;font-size:12px;cursor:pointer}
+.motion-toggle{font-size:16px;letter-spacing:-3px;border:1px solid var(--line);border-radius:8px;width:33px;height:33px;padding:0 3px 0 0;background:var(--panel);color:var(--muted)}
+.motion-toggle[aria-pressed=true]{color:var(--blue);background:var(--accent-soft);letter-spacing:0;padding:0}
+.hero.learning-hero{isolation:isolate;border:1px solid color-mix(in srgb,var(--blue) 14%,var(--line));background:linear-gradient(115deg,var(--accent-soft),var(--panel));box-shadow:0 14px 50px #17397606}
+.learning-hero:before{content:'';position:absolute;inset:-40%;z-index:-1;background:radial-gradient(ellipse at 75% 30%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 40%),radial-gradient(ellipse at 35% 75%,#72bfb218,transparent 30%);animation:atmosphere-drift 24s ease-in-out infinite alternate;pointer-events:none}
+.learning-hero .hero-copy{position:relative;z-index:2}
+.connection-art{position:absolute;right:-20px;top:-28px;width:430px;height:365px;color:var(--blue);opacity:.4;pointer-events:none;overflow:visible}
+.orbital-rings{stroke:currentColor;stroke-width:.7;opacity:.22;transform-origin:200px 160px;animation:orbit-turn 90s linear infinite}
+.signal-paths{stroke:url(#signal-gradient);stroke-width:1.4;stroke-dasharray:12 150;animation:signal-travel 14s linear infinite}
+.signal-paths path:nth-child(2){animation-delay:-5s;opacity:.5}
+.connection-nodes{fill:var(--panel);stroke:currentColor;stroke-width:1.2}
+.connection-nodes circle{transform-box:fill-box;transform-origin:center;animation:node-breathe 6s ease-in-out infinite alternate}
+.connection-nodes circle:nth-child(even){animation-delay:-3s}
+.route-preview{z-index:1;animation:route-float 9s ease-in-out infinite;transform:rotate(-3deg)}
+.preview-caption,.preview-analysis,.preview-activities>span{backdrop-filter:blur(12px)}
+.preview-analysis{border-color:color-mix(in srgb,var(--blue) 19%,var(--line));box-shadow:0 12px 40px #1739760c;position:relative;overflow:hidden}
+.preview-analysis:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,color-mix(in srgb,var(--blue) 5%,transparent) 50%,transparent 80%);transform:translateX(-100%);animation:insight-scan 9s ease infinite;pointer-events:none}
+.preview-connector:before{content:'';width:3px;height:6px;border-radius:4px;background:var(--blue);position:absolute;top:0;left:-1px;opacity:.4;animation:connector-flow 3s ease-in-out infinite}
+.program-config .school-system-field{grid-column:1/-1}
+.browse-subjects{align-self:flex-start;margin-top:3px;font-size:11px}
+.subject-group{margin:24px 0}
+.subject-group h3{font-size:12px;color:var(--muted);margin-bottom:11px;font-weight:600}
+.subject-group>div{display:flex;flex-wrap:wrap;gap:8px}
+.subject-group button{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:var(--panel);font-size:12px;color:var(--ink);text-align:left;overflow-wrap:anywhere;max-width:100%;transition:background .2s,border-color .2s,transform .2s}
+.subject-group button:hover{border-color:var(--blue);background:var(--accent-soft);transform:translateY(-2px)}
+#subject-search{font-size:14px}
+#subject-results{max-height:55dvh;overflow:auto;scrollbar-width:thin;padding-right:6px}
+.catalog-references{font-size:11px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.catalog-references a{text-decoration:underline;text-underline-offset:3px}
+.language-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0 10px}
+.language-modes button{border:1px solid var(--line);border-radius:13px;padding:22px 10px;background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .2s,background .2s}
+.language-modes button:hover{transform:translateY(-3px)}
+.language-modes button.active{border-color:var(--blue);background:var(--accent-soft)}
+.language-modes span{font-size:11px;letter-spacing:2px;color:var(--blue)}
+.language-modes strong{font-size:15px}
+.language-modes small{font-size:11px;color:var(--muted)}
+.computing-lab{margin:40px 0 32px}
+.computing-lab .section-heading{align-items:flex-start;gap:20px}
+.computing-lab .program-label{display:block;color:var(--blue);margin-bottom:9px}
+.computing-lab .section-heading p{max-width:540px;line-height:1.8;margin-top:8px;color:var(--muted)}
+.computing-lab .text-button{white-space:nowrap;margin-top:25px}
+.computing-starters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.computing-starters>button{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:21px 19px;min-height:158px;transition:transform .25s ease,box-shadow .25s,border-color .25s}
+.computing-starters>button:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--blue) 9%,transparent),transparent 75%);opacity:.6;transition:opacity .25s}
+.computing-starters>button:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 40%,var(--line));box-shadow:0 12px 25px #19344a0a}
+.computing-starters>button:hover:before{opacity:1}
+.starter-glyph{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--blue);font-family:Consolas,monospace;font-size:19px;margin-bottom:17px}
+.computing-starters h3{font-size:13px;font-weight:600;line-height:1.6;overflow-wrap:anywhere;position:relative}
+.computing-starters small{display:block;font-size:10px;color:var(--muted);margin-top:11px;position:relative}
+.primary,.secondary,.nav-item,.route-stop>button,.checkpoint-option,.concept-node,.tutor-starter{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.primary:hover{box-shadow:0 5px 15px color-mix(in srgb,var(--blue) 20%,transparent)}
+dialog[open]{animation:sheet-arrive .25s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#12233e55;backdrop-filter:blur(5px)}
+.sidebar-sub{max-height:34dvh;overflow:auto;scrollbar-width:thin}
+.subject{white-space:normal;text-align:left;line-height:1.5}
+.study-tabs{scrollbar-width:thin}
+@keyframes atmosphere-drift{to{transform:translate(5%,3%) rotate(9deg)}}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+@keyframes signal-travel{to{stroke-dashoffset:-648}}
+@keyframes node-breathe{to{transform:scale(1.25);opacity:.45}}
+@keyframes route-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes insight-scan{0%,40%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+@keyframes connector-flow{0%{transform:translateY(0);opacity:0}40%{opacity:.6}100%{transform:translateY(17px);opacity:0}}
+@keyframes sheet-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:1150px){.connection-art{right:-70px;width:380px}.computing-starters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.language{max-width:90px;font-size:11px;padding:7px 4px}.top-actions{gap:7px}.motion-toggle{width:26px;height:28px}.connection-art{right:-120px;top:5px;width:330px;opacity:.23}.computing-lab{margin-top:30px}.computing-lab .section-heading{display:block}.computing-lab .text-button{margin-top:12px}.computing-starters{gap:10px}.computing-starters>button{padding:18px 14px;min-height:155px}.computing-starters h3{font-size:12px}.language-modes{gap:7px}.language-modes strong{font-size:12px}.language-modes small{font-size:10px}.subject-group button{font-size:12px;padding:9px 11px}.program-config select{max-width:100%}.computing-lab .section-heading p{font-size:12px}}
+:root[data-motion=reduced] *, :root[data-motion=reduced] *:before, :root[data-motion=reduced] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.knowledge-field,.connection-art,.motion-toggle,.computing-lab{display:none}}

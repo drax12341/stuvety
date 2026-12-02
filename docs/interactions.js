@@ -1,8 +1,9 @@
+import {translate} from './i18n.js';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function installInteractions(o) {
  let origin=null,suppressUntil=0,frame=false;
- const t=(nl,en)=>o.lang()==='nl'?nl:en;
+ const t=(nl,en)=>translate(o.lang(),nl,en);
  function commandRows(query='') {
   const views=[['home',t('Overzicht','Overview')],['library',t('Mijn bibliotheek','My library')],['practice',t('Herhalen','Practice')],['planner',t('Studieplanner','Study planner')]];
   const entries=[...views.map(([key,title])=>({title,kind:t('Navigatie','Navigation'),attr:`data-command-view="${key}"`})),{title:t('Nieuw leerprogramma','New learning program'),kind:t('Actie','Action'),attr:'data-command-action="new"'},{title:t('Focustimer starten','Start focus timer'),kind:t('Actie','Action'),attr:'data-command-action="focus"'},...o.sets().map(s=>({title:s.title,kind:s.subject||t('Studieset','Study set'),attr:`data-command-open="${escape(s.id)}"`}))].filter(x=>x.title.toLocaleLowerCase().includes(query.toLocaleLowerCase())).slice(0,12);

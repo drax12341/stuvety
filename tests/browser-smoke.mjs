@@ -80,7 +80,7 @@ try {
  await page.screenshot({path:'dist/screenshots/desktop-populated.png',fullPage:true});
  await page.reload();
  assert.equal(await page.locator('.library-row').count(),1);
- await page.locator('#language').click();
+ await page.locator('#language').selectOption('en');
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  await page.locator('[data-view="library"]').click();
  await page.locator('#search').fill('zzzznothing');

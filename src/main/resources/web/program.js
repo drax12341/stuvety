@@ -1,3 +1,4 @@
+import {translate,translateMessage} from './i18n.js';
 import {offlineSet} from './core.js';
 
 const text = (value,max=20000) => typeof value==='string' && value.trim().length>0 && value.length<=max;
@@ -23,15 +24,15 @@ export function validateEvidence(program,source) {
  return !!original && [...program.concepts.map(c=>c.evidence),...program.lessons.map(l=>l.sourceQuote)].every(quote=>normalise(quote).length>=8 && original.includes(normalise(quote)));
 }
 
-export function localProgram(set,lang='nl') {
- const t=(nl,en)=>lang==='nl'?nl:en;
+export function localProgram(set,lang='nl',previous=null) {
+ const t=(nl,en)=>translate(lang,nl,en);
  let material=set;
- if(typeof set.source==='string'&&set.source.trim()){
+ if(!previous&&typeof set.source==='string'&&set.source.trim()){
   try{material=offlineSet(set.source,lang);}catch{material=set;}
  }
  const count=Math.max(1,Math.min(8,Math.floor((Number(set.session)||32)/4)));
  const lessons=material.summary.slice(0,count).map((sentence,i)=>{
-  const q=material.quiz[i%material.quiz.length],c=material.cards[i%material.cards.length];
+  const q=previous?.lessons?.find(l=>l.id==='lesson-'+(i+1))?.check||material.quiz[i%material.quiz.length],c=material.cards[i%material.cards.length];
   return {
    id:'lesson-'+(i+1),title:t('Bron verkennen','Explore your source')+' '+(i+1),
    objective:t('Lees, haal terug en controleer dit kernpunt in je bron.','Read, recall and verify this key point in your source.'),
@@ -86,14 +87,15 @@ export function recommendLesson(program,progress={}) {
  return program.lessons.find(l=>progress?.[l.id]?.checkpoint?.correct===false) || program.lessons.find(l=>!lessonComplete(progress?.[l.id])) || null;
 }
 
-export function parseAIResponse(data) {
- if(data?.status==='incomplete')throw Error('AI response incomplete. Try a smaller source or a shorter program.');
- if(data?.error||data?.status==='failed')throw Error('AI request failed. Please retry.');
+export function parseAIResponse(data,lang='en') {
+ const failure=message=>Error(translateMessage(lang,message));
+ if(data?.status==='incomplete')throw failure('AI response incomplete. Try a smaller source or a shorter program.');
+ if(data?.error||data?.status==='failed')throw failure('AI request failed. Please retry.');
  const content=data?.output?.flatMap(x=>x.content||[])||[];
- if(content.some(x=>x.type==='refusal'))throw Error('AI refused this request. Try different study material.');
+ if(content.some(x=>x.type==='refusal'))throw failure('AI refused this request. Try different study material.');
  const output=content.filter(x=>x.type==='output_text').map(x=>x.text).join('');
- if(!output)throw Error('AI response is empty. Please retry.');
- try{return JSON.parse(output);}catch{throw Error('AI returned invalid JSON. Please retry.');}
+ if(!output)throw failure('AI response is empty. Please retry.');
+ try{return JSON.parse(output);}catch{throw failure('AI returned invalid JSON. Please retry.');}
 }
 
 export function validFeedback(data) {
