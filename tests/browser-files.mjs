@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {aiProgram,source,envelope} from './fixtures/ai-program.mjs';
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({headless:true,...(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{})});
+const page=await browser.newPage({viewport:{width:375,height:1000}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+let lastRequest;
+await page.route('**/api/status',route=>route.fulfill({json:{ai:true}}));
+await page.route('**/api/generate',async route=>{lastRequest=new URLSearchParams(route.request().postData());const data=structuredClone(aiProgram);data.extractedSource=source;data.learning.concepts[0].definition='<img src=x onerror="alert(1)">';await route.fulfill({json:envelope(data)});});
+try{
+ await page.goto('http://127.0.0.1:8080');await page.locator('#create-form').waitFor();
+ await page.locator('[data-input="file"]').click();
+ const transfer=await page.evaluateHandle(text=>{const data=new DataTransfer();data.items.add(new File([text],'notes.md',{type:'text/markdown'}));return data;},source);
+ await page.locator('.dropzone').dispatchEvent('drop',{dataTransfer:transfer});
+ await page.locator('#file-name').filter({hasText:'notes.md'}).waitFor();
+ await page.locator('[data-input="text"]').click();assert.equal(await page.locator('#source').inputValue(),source);
+ await page.locator('[data-input="file"]').click();
+ const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
+ await page.locator('#file').setInputFiles({name:'source.png',mimeType:'image/png',buffer:image});await page.locator('#file-name').filter({hasText:'source.png'}).waitFor();
+ await page.locator('#generate').click();await page.locator('.program-welcome').waitFor();assert.ok(lastRequest.get('attachment').startsWith('data:image/png;base64,'));assert.equal(lastRequest.get('source'),source);
+ assert.equal(await page.locator('.concept-detail img').count(),0);assert.match(await page.locator('.concept-detail').innerText(),/<img/);
+ await page.locator('[data-lp-action="plan"]').click();await page.locator('#program-plan-form button').click();await page.locator('.task').first().waitFor();
+ await page.locator('.top-actions [data-action="settings"]').click();const downloadPromise=page.waitForEvent('download');await page.locator('[data-action="backup"]').click();const download=await downloadPromise;await download.saveAs('dist/browser-backup.json');
+ page.once('dialog',async dialog=>{assert.match(dialog.message(),/back-up/);await dialog.accept();});
+ await page.locator('#restore').setInputFiles('dist/browser-backup.json');
+ await page.locator('.library-row [data-open]').click();await page.locator('.program-welcome').waitFor();
+ await page.locator('[data-lp-action="plan"]').click();await page.locator('#program-plan-form button').click();await page.locator('.task').first().waitFor();assert.equal(await page.locator('.task').count(),3);
+ await page.locator('.task [data-open]').first().click();await page.locator('.lesson-title').waitFor();
+ await page.locator('.top-actions [data-action="settings"]').click();await page.locator('.sheet-handle').waitFor();const bounds=await page.locator('.sheet-handle').boundingBox();await page.mouse.move(bounds.x+bounds.width/2,bounds.y+8);await page.mouse.down();await page.mouse.move(bounds.x+bounds.width/2,bounds.y+110,{steps:10});await page.mouse.up();assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.locator('#menu-toggle').click();await page.locator('#nav-backdrop').click({position:{x:350,y:80}});assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
+ assert.deepEqual(errors,[]);console.log('Passed: file drop, text upload, image request with notes, escaped AI content, backup roundtrip, linked task restoration without duplicates, mobile swipe-dismiss and menu backdrop.');
+}finally{await browser.close();}

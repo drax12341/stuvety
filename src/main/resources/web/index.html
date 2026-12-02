@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#3e63dd"><title>Stuvety — leren dat met je meedenkt</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./learning.css"><link rel="stylesheet" href="./customize.css"><script type="module" src="./app.js"></script></head>
+<body>
+<a class="skip" href="#main">Naar inhoud / Skip to content</a>
+<aside id="sidebar">
+ <a class="brand" href="./" aria-label="Stuvety home"><img class="brand-mark" src="./favicon.svg" alt="" width="36" height="36">stuvety<span class="brand-dot">.</span></a>
+ <button class="primary new-set" data-action="new"><span>＋</span><span data-i="new">Nieuw studiemateriaal</span></button>
+ <p class="nav-label" data-i="workspace">Jouw werkplek</p>
+ <nav aria-label="Hoofdnavigatie">
+  <button class="nav-item active" data-view="home"><span data-icon="home"></span><span data-i="overview">Overzicht</span></button>
+  <button class="nav-item" data-view="library"><span data-icon="folder"></span><span data-i="library">Mijn bibliotheek</span><span class="count" id="library-count">0</span></button>
+  <button class="nav-item" data-view="practice"><span data-icon="cards"></span><span data-i="practice">Herhalen</span></button>
+  <button class="nav-item" data-view="planner"><span data-icon="calendar"></span><span data-i="planner">Studieplanner</span></button>
+ </nav>
+ <div class="sidebar-sub"><p class="nav-label" data-i="subjects">Mijn vakken</p><button class="subject" data-subject="Biologie"><i class="dot mint"></i><span data-i="biology">Biologie</span></button><button class="subject" data-subject="Geschiedenis"><i class="dot peach"></i><span data-i="history">Geschiedenis</span></button><button class="subject" data-subject="Engels"><i class="dot lilac"></i><span data-i="englishSubject">Engels</span></button><button class="subject" data-action="subject"><span>＋</span><span data-i="addSubject">Vak toevoegen</span></button></div>
+ <div class="focus-mini"><span data-icon="timer"></span><div><strong data-i="focusTitle">Even helemaal focussen</strong><small data-i="focusSmall">Rust in je hoofd. Ruimte om te leren.</small></div><button class="text-button" data-action="focus" data-i="startFocus">Start een focussessie ↗</button></div>
+ <button class="profile" data-action="settings"><span class="avatar">S</span><span><strong data-i="yourSpace">Jouw studieplek</strong><small data-i="local">Lokaal & persoonlijk</small></span><span data-icon="settings"></span></button>
+</aside>
+<button id="nav-backdrop" data-action="menu" tabindex="-1" aria-label="Menu sluiten / Close menu"></button>
+<div class="shell">
+<header class="topbar"><button id="menu-toggle" class="icon-button mobile-menu" aria-controls="sidebar" aria-expanded="false" data-action="menu" aria-label="Menu">☰</button><div class="breadcrumb"> <span data-i="workspace">Jouw werkplek</span><span>/</span><strong id="crumb" data-i="overview">Overzicht</strong></div><div class="top-actions"><button class="workspace-customize" data-action="customize" aria-label="Maak het jouw plek / Customize workspace"><span data-icon="settings"></span><span data-i="customize">Jouw voorkeuren</span></button><button class="command-trigger" data-action="commands" aria-label="Zoeken en acties / Search and actions"><span data-icon="search"></span><span data-i="commands">Zoeken</span><kbd>Ctrl K</kbd></button><span class="local-indicator"><i></i><span data-i="savedLocal">Op jouw apparaat</span></span><button class="language" id="language" aria-label="Switch language">NL <span>⌄</span></button><button class="icon-button" data-action="settings" aria-label="Instellingen / Settings"><span data-icon="settings"></span></button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer><span>stuvety.</span><span data-i="footer">Leren op jouw manier. Stap voor stap.</span><button class="text-button" data-action="settings" data-i="privacy">Privacy & instellingen</button></footer>
+</div>
+<dialog id="modal"><div class="modal-top"><h2 id="modal-title"></h2><button class="icon-button" data-action="close" aria-label="Sluiten / Close">✕</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
